@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Daily | Your Integrated Workspace</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'primary': '#4f46e5',
+              'primary-hover': '#4338ca',
+              'secondary': '#1f2937',
+              'background': '#111827',
+              'card': '#1f2937',
+              'text-main': '#f9fafb',
+              'text-secondary': '#9ca3af',
+              'border': '#374151',
+            },
+          },
+        },
+      }
+    </script>
+    <style>
+      @keyframes moveGradient {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+      }
+      body {
+        position: relative;
+        overflow: hidden;
+      }
+      body::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: -1;
+        background: 
+          radial-gradient(circle at 15% 25%, rgba(79, 70, 229, 0.2) 0%, transparent 35%),
+          radial-gradient(circle at 85% 70%, rgba(56, 189, 248, 0.15) 0%, transparent 35%),
+          radial-gradient(circle at 50% 85%, rgba(139, 92, 246, 0.15) 0%, transparent 40%);
+        background-size: 200% 200%;
+        animation: moveGradient 20s ease infinite;
+        filter: blur(70px);
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.29.1"
+  }
+}
+</script>
+</head>
+  <body class="bg-background text-text-main">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
